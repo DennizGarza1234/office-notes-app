@@ -1,56 +1,216 @@
-# Welcome to your Expo app 👋
+# Offline Notes App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+This project is a React Native Offline Notes App built using Expo Router and TypeScript. The application allows users to create and store notes locally on their device using AsyncStorage.
 
-1. Install dependencies
+The main purpose of this project is to demonstrate persistent local storage in a mobile application. Unlike temporary state-based applications, this app retains user notes even after the application is closed and reopened.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+# Features
 
-   ```bash
-   npx expo start
-   ```
+- Add notes using a TextInput field
+- Save notes locally using AsyncStorage
+- Automatically load saved notes on app startup
+- Display notes using FlatList
+- Prevent saving empty notes
+- Persistent offline data storage
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+# Technologies Used
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- AsyncStorage
 
-## Get a fresh project
+---
 
-When you're ready, run:
+# Installation
+
+## Clone the Repository
 
 ```bash
-npm run reset-project
+git clone <your-github-repository-url>
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Navigate Into the Project Folder
 
-### Other setup steps
+```bash
+cd OfflineNotesApp
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Install Dependencies
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Install AsyncStorage
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo install @react-native-async-storage/async-storage
+```
 
-## Join the community
+## Start the Expo Development Server
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+# Project Structure
+
+```plaintext
+OfflineNotesApp/
+│
+├── src/
+│   └── app/
+│       └── index.tsx
+│
+├── package.json
+├── app.json
+└── README.md
+```
+
+---
+
+# How It Works
+
+## Saving Notes
+
+When the user presses the **Save Note** button:
+
+1. The note is added to the notes state array
+2. The updated array is converted into a string using `JSON.stringify()`
+3. The string is saved locally using `AsyncStorage.setItem()`
+
+## Loading Notes
+
+When the app starts:
+
+1. `useEffect` runs once when the component mounts
+2. `AsyncStorage.getItem()` retrieves saved data
+3. `JSON.parse()` converts the string back into an array
+4. The notes state is updated with the saved notes
+
+---
+
+# AsyncStorage Key
+
+```ts
+'@user_notes'
+```
+
+---
+
+# Test Cases
+
+## Normal Test Cases
+
+### Test Case 1: Save a Single Note
+
+**Input:**
+- "Buy groceries"
+
+**Expected Result:**
+- The note appears in the FlatList
+- The note remains after restarting the app
+
+**Result:**
+- Passed
+
+---
+
+### Test Case 2: Save Multiple Notes
+
+**Input:**
+- "Homework"
+- "Workout"
+- "Meeting at 5"
+
+**Expected Result:**
+- All notes display correctly in order
+- Notes persist after app restart
+
+**Result:**
+- Passed
+
+---
+
+### Test Case 3: Reload Saved Notes
+
+**Action:**
+- Close and reopen the app
+
+**Expected Result:**
+- Previously saved notes automatically load
+
+**Result:**
+- Passed
+
+---
+
+## Edge Test Cases
+
+### Test Case 4: Empty Note Input
+
+**Input:**
+- ""
+
+**Expected Result:**
+- No note is saved
+
+**Result:**
+- Passed
+
+---
+
+### Test Case 5: Whitespace Only Input
+
+**Input:**
+- "     "
+
+**Expected Result:**
+- No note is saved
+
+**Result:**
+- Passed
+
+---
+
+### Test Case 6: Very Long Note
+
+**Input:**
+- A very large paragraph of text
+
+**Expected Result:**
+- Note saves and displays correctly without crashing
+
+**Result:**
+- Passed
+
+---
+
+# Future Improvements
+
+- Delete notes
+- Edit existing notes
+- Dark mode support
+- Categorized notes
+- Search functionality
+
+---
+
+## Youtube
+https://www.youtube.com/watch?v=Ej71Pq09L5k
+
+---
+
+# Author
+
+Denniz Garza
